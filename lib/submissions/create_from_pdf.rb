@@ -143,15 +143,19 @@ module Submissions
     def submission_attrs(params)
       {
         name: params[:name],
-        submitters: Array.wrap(params[:submitters]).map do |submitter|
-          {
-            name: submitter[:name],
-            email: submitter[:email],
-            role: submitter[:role],
-            external_id: submitter[:external_id]
-          }
-        end
+        submitters: Array.wrap(params[:submitters]).map { |submitter| submitter_attrs(submitter) }
       }
+    end
+
+    def submitter_attrs(submitter)
+      data =
+        if submitter.respond_to?(:to_unsafe_h)
+          submitter.to_unsafe_h
+        else
+          submitter.to_h
+        end
+
+      data.with_indifferent_access.slice(:name, :email, :role, :external_id).compact
     end
 
     def submitter_definitions(submitters)
