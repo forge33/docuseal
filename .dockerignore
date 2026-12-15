@@ -2,12 +2,14 @@
 
 **/node_modules
 /node_modules
+/vendor
 /coverage
 /doc
 /.git
 /.github
 /.bundle
 /.yardoc
+.tool-versions
 
 /log/*
 /tmp/*
