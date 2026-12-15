@@ -17,9 +17,9 @@ threads min_threads_count, max_threads_count
 #
 worker_timeout 3600 if ENV.fetch('RAILS_ENV', 'development') == 'development'
 
-# Specifies the `port` that Puma will listen on to receive requests; default is 3000.
-#
-port ENV.fetch('PORT', 3000)
+# Bind IPv4 explicitly. `port` alone ends up as tcp://[::]:PORT on this image
+# (musl/podman), which is unreachable from LAN/nginx over IPv4.
+bind "tcp://0.0.0.0:#{ENV.fetch('PORT', 3000)}"
 
 # Specifies the `environment` that Puma will run in.
 #
