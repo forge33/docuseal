@@ -60,7 +60,7 @@ describe 'Submission PDF API' do
 
     roles = submission.template.submitters.to_h { |submitter| [submitter['uuid'], submitter['name']] }
     expect(submission.template.fields.map { |field| [field['name'], field['type'], roles[field['submitter_uuid']]] })
-      .to contain_exactly(['Signature', 'signature', 'Signer'], ['Initials', 'initials', 'Witness'])
+      .to contain_exactly(%w[Signature signature Signer], %w[Initials initials Witness])
 
     stored = submission.template.documents.first.download
     text = Pdfium::Document.open_bytes(stored) do |doc|

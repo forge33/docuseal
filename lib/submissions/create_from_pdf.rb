@@ -122,8 +122,9 @@ module Submissions
 
     def create_submission(template, user, params)
       submissions_attrs, attachments =
-        Submissions::NormalizeParamUtils.normalize_submissions_params!(submission_attrs(params), template,
-                                                                        purpose: :api)
+        Submissions::NormalizeParamUtils.normalize_submissions_params!(
+          submission_attrs(params), template, purpose: :api
+        )
 
       submissions = Submissions.create_from_submitters(
         template:,

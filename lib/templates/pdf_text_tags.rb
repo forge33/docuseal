@@ -37,7 +37,7 @@ module Templates
 
     def lines_for(nodes)
       nodes.each_with_object([]) do |node, lines|
-        line = lines.reverse_each.find { |group| (group.first.y - node.y).abs <= LINE_Y_THRESHOLD }
+        line = lines.rfind { |group| (group.first.y - node.y).abs <= LINE_Y_THRESHOLD }
 
         if line
           line << node

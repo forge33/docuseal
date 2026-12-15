@@ -17,7 +17,7 @@ RSpec.describe Templates::PdfTextTags do
 
   def page_text(pdf_data)
     Pdfium::Document.open_bytes(pdf_data) do |doc|
-      doc.page_count.times.map { |index| doc.get_page(index).text_nodes.map(&:content).join }.join("\n")
+      Array.new(doc.page_count) { |index| doc.get_page(index).text_nodes.map(&:content).join }.join("\n")
     end
   end
 
