@@ -1,0 +1,39 @@
+name: Fly builder deploy
+
+# Push to the fly branch. The image is built on this runner with the local
+# Docker daemon, then uploaded by flyctl. The remote Fly builder is not used.
+on:
+  push:
+    branches:
+      - fly
+    paths-ignore:
+      - "**.md"
+      - "docs/**"
+      - "spec/**"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: fly-builder-deploy-forge33-docuseal
+  cancel-in-progress: false
+
+jobs:
+  fly-builder-deploy:
+    name: fly-builder-deploy
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Setup flyctl
+        uses: superfly/flyctl-actions/setup-flyctl@master
+
+      - name: Deploy
+        env:
+          FLY_API_TOKEN: ${{ secrets.FLY_API_TOKEN }}
+        run: |
+          echo "Deploying ${GITHUB_SHA} to Fly app forge33-docuseal"
+          flyctl deploy --local-only -a forge33-docuseal

@@ -1,0 +1,41 @@
+# Fly packaging. The app and volume are created once, outside this file.
+# Deploys run from GitHub Actions on the fly branch (flyctl deploy --local-only).
+
+app = "forge33-docuseal"
+primary_region = "yyz"
+
+[build]
+
+[env]
+  RAILS_ENV = "production"
+  PORT = "3000"
+  FORCE_SSL = "true"
+  HOST = "forge33-docuseal.fly.dev"
+  APP_URL = "https://forge33-docuseal.fly.dev"
+
+[http_service]
+  internal_port = 3000
+  force_https = true
+  auto_stop_machines = "stop"
+  auto_start_machines = true
+  min_machines_running = 1
+  processes = ["app"]
+
+  # `/up` is the Rails health path and is excluded from the SSL redirect.
+  [[http_service.checks]]
+    interval = "15s"
+    timeout = "5s"
+    grace_period = "60s"
+    method = "GET"
+    path = "/up"
+
+[[vm]]
+  memory = "2gb"
+  cpu_kind = "shared"
+  cpus = 2
+
+# SQLite, Active Storage files, and the generated SECRET_KEY_BASE live here.
+# Create once: fly volumes create docuseal_data -a forge33-docuseal -r yyz -s 10
+[[mounts]]
+  source = "docuseal_data"
+  destination = "/data/docuseal"
