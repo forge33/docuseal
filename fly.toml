@@ -1,8 +1,9 @@
 # Fly packaging. The app and volume are created once, outside this file.
 # Deploys run from GitHub Actions on the fly branch (flyctl deploy --local-only).
 
-app = "forge33-docuseal"
-primary_region = "yyz"
+app = "brokeriqx-docuseal"
+org = "brokeriqx"
+primary_region = "iad"
 
 [build]
 
@@ -10,8 +11,8 @@ primary_region = "yyz"
   RAILS_ENV = "production"
   PORT = "3000"
   FORCE_SSL = "true"
-  HOST = "forge33-docuseal.fly.dev"
-  APP_URL = "https://forge33-docuseal.fly.dev"
+  HOST = "brokeriqx-docuseal.fly.dev"
+  APP_URL = "https://brokeriqx-docuseal.fly.dev"
 
 [http_service]
   internal_port = 3000
@@ -35,7 +36,7 @@ primary_region = "yyz"
   cpus = 2
 
 # SQLite, Active Storage files, and the generated SECRET_KEY_BASE live here.
-# Create once: fly volumes create docuseal_data -a forge33-docuseal -r yyz -s 10
+# Create once: fly volumes create docuseal_data -a brokeriqx-docuseal -r iad -s 10
 [[mounts]]
   source = "docuseal_data"
   destination = "/data/docuseal"

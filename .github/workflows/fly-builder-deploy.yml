@@ -16,7 +16,7 @@ permissions:
   contents: read
 
 concurrency:
-  group: fly-builder-deploy-forge33-docuseal
+  group: fly-builder-deploy-brokeriqx-docuseal
   cancel-in-progress: false
 
 jobs:
@@ -35,5 +35,5 @@ jobs:
         env:
           FLY_API_TOKEN: ${{ secrets.FLY_API_TOKEN }}
         run: |
-          echo "Deploying ${GITHUB_SHA} to Fly app forge33-docuseal"
-          flyctl deploy --local-only -a forge33-docuseal
+          echo "Deploying ${GITHUB_SHA} to Fly app brokeriqx-docuseal"
+          flyctl deploy --local-only -a brokeriqx-docuseal
